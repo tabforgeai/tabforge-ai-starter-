@@ -30,7 +30,7 @@ logic, and start building.
 
 - Java 21+
 - Jakarta EE 11 application server (GlassFish 8, Payara 7, WildFly with EE 11 support)
-- PrimeFaces 15+ (bundled via Maven)
+- PrimeFaces 16.0.1 (bundled via Maven)
 
 ## Getting Started
 
