@@ -31,7 +31,10 @@ logic, and start building.
 ## Requirements
 
 - Java 21+
-- Jakarta EE 11 application server (GlassFish 8, Payara 7, WildFly with EE 11 support)
+- A Jakarta EE 11 application server. **Verified on GlassFish 8**, which is also what the
+  `asadmin` commands in `BUILD_DEPLOY_UNDEPLOY.TXT` assume. Payara 7 and WildFly with EE 11 support
+  are expected to work — nothing here is written against a particular server — but they have not
+  been tried, so they are not claimed.
 - PrimeFaces 16.0.1 (bundled via Maven)
 
 ## Getting Started
