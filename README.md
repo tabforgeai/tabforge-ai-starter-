@@ -1,5 +1,7 @@
 # TabForge AI Starter
 
+[![build](https://github.com/tabforgeai/tabforge-ai-starter-/actions/workflows/build.yml/badge.svg)](https://github.com/tabforgeai/tabforge-ai-starter-/actions/workflows/build.yml)
+
 A pre-configured, ready-to-use Jakarta EE application that serves as the starting point for
 building apps with [TabForge AI](https://github.com/tabforgeai/tabforge-ai).
 
