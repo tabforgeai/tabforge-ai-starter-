@@ -5,6 +5,8 @@ import java.time.format.DateTimeFormatter;
 
 import jakarta.enterprise.context.Dependent;
 
+import dyntabs.ai.annotation.EasyTool;
+
 /**
  * A tiny set of demo "tools" the agent path is allowed to call, so the Activity tab
  * shows real, multi-step agent work out of the box.
@@ -17,10 +19,23 @@ import jakarta.enterprise.context.Dependent;
  *        → each call surfaces as a 'tool_call' Activity row (via the StepListener)
  * </pre>
  *
- * EasyAI introspects the <em>public methods</em> of this object as callable tools. The
- * method name and parameter names matter (the {@code -parameters} compiler flag, already
- * set in pom.xml, preserves parameter names). Every method returns a {@code String} so
- * the result is directly usable by the model and readable in the timeline.
+ * <h2>Why every method carries {@code @EasyTool}</h2>
+ *
+ * Since 3.0.0 exposure is <b>opt-in per method</b>: only methods annotated with
+ * {@code @EasyTool} become callable tools, and everything else on the object stays invisible
+ * to the model. Passing a service to {@code withServices(...)} is therefore not enough on its
+ * own — a service with no annotations hands the agent <em>nothing</em>, silently.
+ *
+ * <p>That is the safe default, and it is the reason a helper method you add here is not
+ * automatically reachable by the model. If you genuinely want every public method exposed —
+ * in a throwaway prototype, never in production — the escape hatch is
+ * {@code withAllPublicMethodsAsServices(...)} on the builder.</p>
+ *
+ * <p>The description inside {@code @EasyTool} is what the model reads when it decides
+ * <em>which</em> method fits the task, so write it for a reader who cannot see the code.
+ * Parameter names matter too: the {@code -parameters} compiler flag, already set in pom.xml,
+ * keeps them from becoming {@code arg0}, {@code arg1}. Every method returns a {@code String}
+ * so the result is directly usable by the model and readable in the timeline.</p>
  *
  * Replace or extend these with your own services to make the agent do real work.
  *
@@ -41,6 +56,7 @@ public class DemoToolService {
      *
      * @return the current date-time formatted as {@code yyyy-MM-dd HH:mm:ss}
      */
+    @EasyTool("Returns the current server date and time, formatted as yyyy-MM-dd HH:mm:ss.")
     public String getCurrentDateTime() {
         return LocalDateTime.now().format(FMT);
     }
@@ -52,6 +68,7 @@ public class DemoToolService {
      * @param b the second addend
      * @return the sum, as a string
      */
+    @EasyTool("Adds two numbers and returns the sum.")
     public String add(double a, double b) {
         return String.valueOf(a + b);
     }
@@ -63,6 +80,7 @@ public class DemoToolService {
      * @param city the city name supplied by the model
      * @return a short, fixed weather description for that city
      */
+    @EasyTool("Returns the current weather for a city. Demo data only, not a real forecast.")
     public String getWeather(String city) {
         return "Sunny, 24°C in " + city + " (demo data).";
     }
